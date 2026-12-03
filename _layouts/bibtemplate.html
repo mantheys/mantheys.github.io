@@ -38,8 +38,9 @@
   {% if entry.type == 'unpublished' and entry.doi %}{% assign arxiv_id = entry.doi %}{% endif %}
 {% endif %}
 
-<div class="pub-entry" data-pub-searchable>
+<div class="pub-entry{% if entry.corresponding == 'true' %} pub-corresponding{% endif %}" data-pub-searchable>
   {% if entry.year %}<span class="year-badge">{{ entry.year }}</span>{% endif %}
+  {% if entry.corresponding == 'true' %}<span class="role-badge">{% include t.html key="corresponding_author" %} &middot; <b>{{ site.scholar.first_name | first }} {{ site.scholar.last_name }}</b></span>{% endif %}
   <div class="text-justify">{{ ref }}</div>
 
   <div class="pub-actions">
