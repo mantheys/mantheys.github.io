@@ -164,7 +164,8 @@ strings:
     es: Generado a partir de los datos de este sitio y reconstruido con cada commit.
     ca: Generat a partir de les dades d'aquest lloc i reconstruït amb cada commit.
   cv_download:   {en: Download the PDF, es: Descargar el PDF, ca: Descarrega el PDF}
-  first_author_pubs: {en: First-author publications, es: Publicaciones como primer autor, ca: Publicacions com a primer autor}
+  key_pubs:      {en: Key publications, es: Publicaciones destacadas, ca: Publicacions destacades}
+  corresponding_author: {en: Corresponding author, es: Autor de correspondencia, ca: Autor de correspondència}
   all_pubs:      {en: All publications, es: Todas las publicaciones, ca: Totes les publicacions}
 
   # About

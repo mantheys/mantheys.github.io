@@ -31,6 +31,7 @@ selected:
   arxiv: '2512.10790'
   selected: true
   first_author: false
+  corresponding: false
 - key: SoLAr:2025dck
   recid: '3092166'
   bibtype: article
@@ -62,6 +63,7 @@ selected:
   arxiv: '2512.10830'
   selected: true
   first_author: false
+  corresponding: false
 - key: Acerbi:2025lwy
   recid: '3085913'
   bibtype: article
@@ -92,6 +94,7 @@ selected:
   arxiv: '2511.19095'
   selected: true
   first_author: false
+  corresponding: false
 - key: Botogoske:2025sxz
   recid: '3083973'
   bibtype: article
@@ -123,6 +126,7 @@ selected:
   arxiv: '2511.12328'
   selected: true
   first_author: false
+  corresponding: false
 - key: MantheyCorchado:2025ist
   recid: '2877655'
   bibtype: inproceedings
@@ -143,6 +147,7 @@ selected:
   arxiv: '2502.05042'
   selected: true
   first_author: true
+  corresponding: false
 - key: MantheyCorchado:2024nao
   recid: '2839345'
   bibtype: inproceedings
@@ -162,6 +167,7 @@ selected:
   arxiv: '2410.08251'
   selected: true
   first_author: true
+  corresponding: false
 - key: SoLAr:2024fwt
   recid: '2800590'
   bibtype: article
@@ -192,6 +198,7 @@ selected:
   arxiv: '2406.14121'
   selected: true
   first_author: false
+  corresponding: false
 - key: Alvarez-Garrote:2024bvd
   recid: '2788186'
   bibtype: article
@@ -223,6 +230,7 @@ selected:
   arxiv: '2405.12014'
   selected: true
   first_author: false
+  corresponding: false
 - key: Alvarez-Garrote:2024byb
   recid: '2755056'
   bibtype: article
@@ -253,6 +261,7 @@ selected:
   arxiv: '2402.01584'
   selected: true
   first_author: false
+  corresponding: false
 - key: Andreotti:2024blh
   recid: '2749863'
   bibtype: article
@@ -283,6 +292,7 @@ selected:
   arxiv: null
   selected: true
   first_author: false
+  corresponding: false
 - key: Parsa:2022mnj
   recid: '2052409'
   bibtype: unpublished
@@ -313,7 +323,48 @@ selected:
   arxiv: '2203.07501'
   selected: true
   first_author: false
+  corresponding: false
 collaboration:
+- key: DUNE:2026clp
+  recid: '3237073'
+  bibtype: unpublished
+  title: Event reconstruction of low-energy neutrino interactions in DUNE's Far Detectors
+  authors:
+  - DUNE Collaboration
+  et_al: false
+  n_authors: 1316
+  collaboration: DUNE
+  journal: null
+  volume: null
+  number: null
+  pages: null
+  year: '2026'
+  date: '2026-12-02'
+  doi: null
+  arxiv: '2612.04133'
+  selected: false
+  first_author: false
+  corresponding: true
+- key: DUNE:2026zju
+  recid: '3229414'
+  bibtype: unpublished
+  title: Cosmic ray muon seasonal variations with the ProtoDUNE-SP Detector
+  authors:
+  - DUNE Collaboration
+  et_al: false
+  n_authors: 1329
+  collaboration: DUNE
+  journal: null
+  volume: null
+  number: null
+  pages: null
+  year: '2026'
+  date: '2026-11-13'
+  doi: null
+  arxiv: '2611.18997'
+  selected: false
+  first_author: false
+  corresponding: false
 - key: DUNE:2026zcq
   recid: '3226345'
   bibtype: unpublished
@@ -334,6 +385,7 @@ collaboration:
   arxiv: '2611.10271'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2026aaw
   recid: '3187793'
   bibtype: unpublished
@@ -353,6 +405,7 @@ collaboration:
   arxiv: '2608.04059'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2026mze
   recid: '3181488'
   bibtype: unpublished
@@ -372,6 +425,7 @@ collaboration:
   arxiv: '2607.15927'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2026yfe
   recid: '3149268'
   bibtype: article
@@ -392,6 +446,7 @@ collaboration:
   arxiv: '2604.23966'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2026yly
   recid: '3100169'
   bibtype: article
@@ -411,6 +466,7 @@ collaboration:
   arxiv: '2601.05697'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025zhx
   recid: '3084014'
   bibtype: article
@@ -430,6 +486,7 @@ collaboration:
   arxiv: '2511.13462'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025pda
   recid: '3083930'
   bibtype: unpublished
@@ -450,6 +507,7 @@ collaboration:
   arxiv: '2511.11925'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025dec
   recid: '3065819'
   bibtype: article
@@ -469,6 +527,7 @@ collaboration:
   arxiv: '2510.08380'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025lvs
   recid: '2968033'
   bibtype: article
@@ -489,6 +548,7 @@ collaboration:
   arxiv: '2509.07664'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025zsi
   recid: '2968022'
   bibtype: article
@@ -508,6 +568,7 @@ collaboration:
   arxiv: '2509.07012'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025wjg
   recid: '2944869'
   bibtype: article
@@ -527,6 +588,7 @@ collaboration:
   arxiv: '2507.08586'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025ypd
   recid: '2906139'
   bibtype: unpublished
@@ -546,6 +608,7 @@ collaboration:
   arxiv: '2503.23744'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025xpk
   recid: '2906174'
   bibtype: unpublished
@@ -565,6 +628,7 @@ collaboration:
   arxiv: '2503.23743'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025sjq
   recid: '2906097'
   bibtype: unpublished
@@ -584,6 +648,7 @@ collaboration:
   arxiv: '2503.23291'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025gyl
   recid: '2906301'
   bibtype: unpublished
@@ -603,6 +668,7 @@ collaboration:
   arxiv: '2503.23293'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2025wti
   recid: '2878306'
   bibtype: article
@@ -622,6 +688,7 @@ collaboration:
   arxiv: '2502.06637'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2024tdb
   recid: '2839214'
   bibtype: article
@@ -642,6 +709,7 @@ collaboration:
   arxiv: '2409.18288'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2024wvj
   recid: '2821221'
   bibtype: article
@@ -661,6 +729,7 @@ collaboration:
   arxiv: '2408.12725'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2024qgl
   recid: '2813918'
   bibtype: article
@@ -681,6 +750,7 @@ collaboration:
   arxiv: '2408.00582'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2024ptd
   recid: '2809124'
   bibtype: article
@@ -700,6 +770,7 @@ collaboration:
   arxiv: '2407.10339'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2024fjn
   recid: '2768001'
   bibtype: article
@@ -719,6 +790,7 @@ collaboration:
   arxiv: '2403.03212'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2024dge
   recid: '2755125'
   bibtype: article
@@ -738,6 +810,7 @@ collaboration:
   arxiv: '2402.01568'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2023nqi
   recid: '2734573'
   bibtype: article
@@ -757,6 +830,7 @@ collaboration:
   arxiv: '2312.03130'
   selected: false
   first_author: false
+  corresponding: false
 - key: DUNE:2023rtr
   recid: '2648777'
   bibtype: article
@@ -777,6 +851,7 @@ collaboration:
   arxiv: '2303.17007'
   selected: false
   first_author: false
+  corresponding: false
 - key: Caratelli:2022llt
   recid: '2043497'
   bibtype: unpublished
@@ -796,3 +871,4 @@ collaboration:
   arxiv: '2203.00740'
   selected: false
   first_author: false
+  corresponding: false

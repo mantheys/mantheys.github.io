@@ -51,6 +51,14 @@ AUTHOR_FIXES = {
     "A. V. de Osa": "A. Verdugo de Osa",
 }
 
+# Papers where you are the corresponding author, by arXiv id. INSPIRE does not
+# record this, so it is kept by hand. These get `corresponding = {true}` in the
+# BibTeX (highlighted on the website, listed on the home page) and a
+# `corresponding` flag in publications.yml (marked in the CV PDF).
+CORRESPONDING = {
+    "2612.04133",  # Event reconstruction of low-energy neutrino interactions in DUNE's FD
+}
+
 FIELDS = (
     "titles,authors,collaborations,publication_info,arxiv_eprints,dois,"
     "document_type,earliest_date,texkeys,report_numbers"
@@ -193,6 +201,7 @@ def parse(record: dict) -> dict:
         "arxiv": eprint,
         "selected": selected,
         "first_author": first_author,
+        "corresponding": eprint in CORRESPONDING,
     }
 
 
@@ -226,6 +235,8 @@ def to_bibtex(pub: dict) -> str:
     if pub["first_author"]:
         # The home page lists only these.
         fields.append(("first_author", "true"))
+    if pub["corresponding"]:
+        fields.append(("corresponding", "true"))
 
     body = ",\n".join(f"  {k} = {{{v}}}" if not v.startswith("{") else f"  {k} = {v}"
                       for k, v in fields)

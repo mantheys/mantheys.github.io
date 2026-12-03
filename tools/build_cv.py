@@ -84,7 +84,10 @@ def authors(pub: dict) -> str:
             escaped = r"\textbf{" + escaped + "}"
         rendered.append(escaped)
     line = "; ".join(rendered)
-    return line + (r" \emph{et al.}" if pub.get("et_al") else "")
+    line += r" \emph{et al.}" if pub.get("et_al") else ""
+    if pub.get("corresponding"):
+        line += r" (\textbf{S. Manthey Corchado}, corresponding author)"
+    return line
 
 
 def venue(pub: dict) -> str:
