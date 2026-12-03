@@ -9,8 +9,7 @@
   short_es: "(2026) Doctorado en Física, UAM Madrid"
   short_ca: "(2026) Doctorat en Física, UAM Madrid"
   thesis: >-
-    Liquid Argon Detector Development for the Neutrino Oscillation Measurement
-    with the DUNE experiment.
+    Sensitivity to Solar Neutrinos in the Deep Underground Neutrino Experiment
   # Shown in parentheses after the dates. Keep it short -- the thesis line is
   # already near the full text width. Add the date once the defence is scheduled.
   status: defence pending
