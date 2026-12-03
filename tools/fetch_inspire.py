@@ -57,6 +57,8 @@ AUTHOR_FIXES = {
 # `corresponding` flag in publications.yml (marked in the CV PDF).
 CORRESPONDING = {
     "2612.04133",  # Event reconstruction of low-energy neutrino interactions in DUNE's FD
+    "2502.05042",  # Absolute photon detection efficiency of the DUNE FD VD X-ARAPUCAs
+    "2410.08251",  # DUNE's low energy physics searches (ICHEP2024)
 }
 
 FIELDS = (
@@ -232,8 +234,10 @@ def to_bibtex(pub: dict) -> str:
     fields.append(("url", f"https://inspirehep.net/literature/{pub['recid']}"))
     if pub["selected"]:
         fields.append(("selected", "true"))
-    if pub["first_author"]:
-        # The home page lists only these.
+    if pub["first_author"] and not pub["corresponding"]:
+        # The home page lists these after the corresponding-author papers;
+        # a paper that is both is flagged only `corresponding`, so it is
+        # listed once.
         fields.append(("first_author", "true"))
     if pub["corresponding"]:
         fields.append(("corresponding", "true"))
