@@ -86,7 +86,12 @@ def authors(pub: dict) -> str:
     line = "; ".join(rendered)
     line += r" \emph{et al.}" if pub.get("et_al") else ""
     if pub.get("corresponding"):
-        line += r" (\textbf{S. Manthey Corchado}, corresponding author)"
+        # Name yourself only when the author line does not already do so
+        # (collaboration papers print just "DUNE Collaboration").
+        if any("Manthey" in name for name in pub["authors"]):
+            line += " (corresponding author)"
+        else:
+            line += r" (\textbf{S. Manthey Corchado}, corresponding author)"
     return line
 
 
