@@ -27,7 +27,8 @@
       system's response. Through these studies, I have computed the expected
       **Photon Detection Efficiency** for full-scale DUNE X-ARAPUCAs and provided
       essential input for simulation tuning and detector optimisation. My results
-      have been published in [arXiv:2511.12328](https://arxiv.org/abs/2511.12328).
+      have been published in [arXiv:2511.12328](https://arxiv.org/abs/2511.12328) and
+      [arXiv:2502.05042](https://arxiv.org/abs/2502.05042).
     - >-
       Bridging the hardware and physics-analysis components of my work, I have
       contributed extensively to DUNE's **Monte Carlo** simulation framework,
@@ -42,7 +43,8 @@
       matter effects. My research contributes to this effort through the development
       of vertex and energy reconstruction algorithms that combine scintillation and
       ionisation signals, and studying event-topology features that distinguish
-      low-energy neutrino interactions from radiological backgrounds.
+      low-energy neutrino interactions from radiological backgrounds
+      ([arXiv:2612.04133](https://arxiv.org/abs/2612.04133)).
     - >-
       Using these tools, I have performed analyses aimed at quantifying DUNE's solar
       neutrino significance, such as the **Day-Night Asymmetry**, the
@@ -81,7 +83,7 @@
       estudios he calculado la **Eficiencia de Detección de Fotones** esperada para
       las X-ARAPUCA de DUNE a escala real y he aportado datos esenciales para ajustar
       la simulación y optimizar el detector. Mis resultados se han publicado en
-      [arXiv:2511.12328](https://arxiv.org/abs/2511.12328).
+      [arXiv:2511.12328](https://arxiv.org/abs/2511.12328) y [arXiv:2502.05042](https://arxiv.org/abs/2502.05042).
     - >-
       Como puente entre el hardware y el análisis físico, he contribuido de forma
       extensa al entorno de simulación **Monte Carlo** de DUNE, centrándome en la
@@ -97,7 +99,7 @@
       con algoritmos de reconstrucción del vértice y de la energía que combinan las
       señales de centelleo e ionización, y con el estudio de rasgos topológicos que
       distinguen las interacciones de neutrinos de baja energía del fondo
-      radiológico.
+      radiológico ([arXiv:2612.04133](https://arxiv.org/abs/2612.04133)).
     - >-
       Con estas herramientas he realizado análisis para cuantificar la sensibilidad
       de DUNE a los neutrinos solares, como la **Asimetría Día-Noche**, el
@@ -135,7 +137,7 @@
       l'**Eficiència de Detecció de Fotons** esperada per a les X-ARAPUCA de DUNE a
       escala real i he aportat dades essencials per ajustar la simulació i optimitzar
       el detector. Els meus resultats s'han publicat a
-      [arXiv:2511.12328](https://arxiv.org/abs/2511.12328).
+      [arXiv:2511.12328](https://arxiv.org/abs/2511.12328) i [arXiv:2502.05042](https://arxiv.org/abs/2502.05042).
     - >-
       Com a pont entre el maquinari i l'anàlisi física, he contribuït àmpliament a
       l'entorn de simulació **Monte Carlo** de DUNE, centrant-me en la reconstrucció
@@ -150,7 +152,7 @@
       matèria. La meva recerca hi contribueix amb algorismes de reconstrucció del
       vèrtex i de l'energia que combinen els senyals de centelleig i ionització, i
       amb l'estudi de trets topològics que distingeixen les interaccions de neutrins
-      de baixa energia del fons radiològic.
+      de baixa energia del fons radiològic ([arXiv:2612.04133](https://arxiv.org/abs/2612.04133)).
     - >-
       Amb aquestes eines he fet anàlisis per quantificar la sensibilitat de DUNE als
       neutrins solars, com ara l'**Asimetria Dia-Nit**, el **Descobriment de Neutrins

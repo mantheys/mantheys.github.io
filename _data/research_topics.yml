@@ -150,7 +150,8 @@
       - >-
         To complete the calorimetric reconstruction, the charge is corrected for
         attenuation along the drift coordinate, and four algorithms combine the electron
-        and the gammas to estimate the neutrino energy.
+        and the gammas to estimate the neutrino energy
+        ([arXiv:2612.04133](https://arxiv.org/abs/2612.04133)).
     es:
       - >-
         Los sucesos de baja energía en una cámara de proyección temporal de argón líquido
@@ -167,7 +168,8 @@
       - >-
         Para completar la reconstrucción calorimétrica, la carga se corrige por la
         atenuación a lo largo de la coordenada de deriva y cuatro algoritmos combinan el
-        electrón y las gammas para estimar la energía del neutrino.
+        electrón y las gammas para estimar la energía del neutrino
+        ([arXiv:2612.04133](https://arxiv.org/abs/2612.04133)).
     ca:
       - >-
         Els esdeveniments de baixa energia en una cambra de projecció temporal d'argó
@@ -184,7 +186,8 @@
       - >-
         Per completar la reconstrucció calorimètrica, la càrrega es corregeix per l'atenuació
         al llarg de la coordenada de deriva i quatre algorismes combinen l'electró i les
-        gammes per estimar l'energia del neutrí.
+        gammes per estimar l'energia del neutrí
+        ([arXiv:2612.04133](https://arxiv.org/abs/2612.04133)).
 
 - id: photon-detection
   title: {en: Photon detection, es: Detección de fotones, ca: Detecció de fotons}
@@ -203,7 +206,7 @@
         **Cryogenic measurements.** At CIEMAT I ran a campaign to measure the absolute
         photon detection efficiency of the vertical-drift X-ARAPUCA in liquid argon,
         giving (3.7 ± 0.3)% at 4.5 V overvoltage
-        ([arXiv:2511.12328](https://arxiv.org/abs/2511.12328)). These results feed
+        ([arXiv:2511.12328](https://arxiv.org/abs/2511.12328), [arXiv:2502.05042](https://arxiv.org/abs/2502.05042)). These results feed
         simulation tuning and detector optimisation.
     es:
       - >-
@@ -219,7 +222,7 @@
         **Medidas criogénicas.** En el CIEMAT realicé una campaña para medir la eficiencia
         absoluta de detección de fotones de la X-ARAPUCA del deriva vertical en argón
         líquido, con un resultado de (3,7 ± 0,3) % a 4,5 V de sobretensión
-        ([arXiv:2511.12328](https://arxiv.org/abs/2511.12328)). Estos resultados alimentan
+        ([arXiv:2511.12328](https://arxiv.org/abs/2511.12328), [arXiv:2502.05042](https://arxiv.org/abs/2502.05042)). Estos resultados alimentan
         el ajuste de la simulación y la optimización del detector.
     ca:
       - >-
@@ -235,7 +238,7 @@
         **Mesures criogèniques.** Al CIEMAT vaig fer una campanya per mesurar l'eficiència
         absoluta de detecció de fotons de la X-ARAPUCA del deriva vertical en argó líquid,
         amb un resultat de (3,7 ± 0,3) % a 4,5 V de sobretensió
-        ([arXiv:2511.12328](https://arxiv.org/abs/2511.12328)). Aquests resultats alimenten
+        ([arXiv:2511.12328](https://arxiv.org/abs/2511.12328), [arXiv:2502.05042](https://arxiv.org/abs/2502.05042)). Aquests resultats alimenten
         l'ajust de la simulació i l'optimització del detector.
 
 - id: quantum-sensors
