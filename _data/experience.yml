@@ -1,5 +1,6 @@
 # Positions held, newest first.
 # `highlights` are rendered as bullet points; **bold** markers survive into LaTeX.
+# `<field>_es` is what `tools/build_cv.py --lang es` prints instead of `<field>`.
 responsibilities:
   - Lead analyst of the CIEMAT apparatus for the VD **X-ARAPUCA Characterisation**.
   - >-
@@ -20,6 +21,27 @@ responsibilities:
     Presentation of results at DUNE collaboration meetings and international
     conferences.
 
+responsibilities_es:
+  - Analista principal del montaje experimental del CIEMAT para la **caracterización de las X-ARAPUCA** del VD.
+  - >-
+    Medida de la **eficiencia de detección de fotones** absoluta de X-ARAPUCA a
+    escala real para el Far Detector Vertical Drift de DUNE.
+  - >-
+    Caracterización criogénica de matrices de **SiPM** -- FBK NUV-HD-Cryo y
+    Hamamatsu VUV4 -- para el **sistema de detección de fotones** de DUNE.
+  - Implementación en LArSoft de la cadena de **reconstrucción de neutrinos solares**.
+  - >-
+    Desarrollo del filtrado y la deconvolución de formas de onda, la reconstrucción
+    de pulsos de fotones y la **asociación carga--luz** para la simulación
+    **Monte Carlo** de DUNE.
+  - >-
+    Análisis de **sensibilidad a neutrinos solares**: asimetría día--noche, potencial
+    de descubrimiento de neutrinos HEP y alcance de DUNE en los parámetros de
+    oscilación solar.
+  - >-
+    Presentación de resultados en reuniones de la colaboración DUNE y en congresos
+    internacionales.
+
 positions:
   - title: Scientific Researcher
     title_es: "Investigador científico"
@@ -33,6 +55,12 @@ positions:
       - Develop **Monte-Carlo** simulations and reconstruction tools for **Low-Energy Neutrinos** analyses.
       - Produce low-energy reconstruction and sensitivity analysis of **Solar Neutrinos**.
       - Participate in **Outreach Program** for national secondary school.
+    highlights_es:
+      - Miembro de los experimentos **DUNE**, **ProtoDUNE** y **SoLAr**.
+      - Medidas de laboratorio de la luz de **centelleo en argón líquido** con fotosensores en condiciones criogénicas.
+      - Desarrollo de simulaciones **Monte Carlo** y herramientas de reconstrucción para análisis de **neutrinos de baja energía**.
+      - Reconstrucción a baja energía y análisis de sensibilidad a **neutrinos solares**.
+      - Participación en un **programa de divulgación** para centros nacionales de educación secundaria.
 
   - title: Visiting researcher at Duke University
     title_es: "Investigador visitante en la Universidad de Duke"
@@ -41,27 +69,35 @@ positions:
     location: Durham, USA
     dates: Jul 2023 - Sep 2023
     summary: Develop **Low-Energy Analysis Tools** in LArSoft for solar neutrino detection.
+    summary_es: Desarrollo en LArSoft de **herramientas de análisis a baja energía** para la detección de neutrinos solares.
 
   - title: Visiting research contract from ESA
     title_es: "Contrato de investigación visitante de la ESA"
     title_ca: "Contracte de recerca visitant de l'ESA"
     organization: European Space Agency (ESA-ESAC)
+    organization_es: Agencia Espacial Europea (ESA-ESAC)
     location: Villafranca del Castillo, Spain
     dates: Jul 2021 - Sep 2021
     summary: "**Outreach** for scientific project (CesaR)."
+    summary_es: "**Divulgación** para un proyecto científico (CesaR)."
 
   - title: Research Under Academic Supervision (Grant)
     title_es: "Investigación bajo supervisión académica (beca)"
     title_ca: "Recerca sota supervisió acadèmica (beca)"
     organization: Ministry of Foreign Affairs and International Cooperation (MAECI)
+    # "de Italia": without it a Spanish reader would assume Spain's own ministry.
+    organization_es: Ministerio de Asuntos Exteriores y Cooperación Internacional de Italia (MAECI)
     location: Rome, Italy
     dates: Jan 2020 - Jun 2020
     summary: Detector science in the cryogenic laboratory for **Dark Matter R&D**.
+    summary_es: Ciencia de detectores en el laboratorio criogénico para **I+D en materia oscura**.
 
   - title: Student Researcher
     title_es: "Estudiante investigador"
     title_ca: "Estudiant investigador"
     organization: Fraunhofer Institute (IFAM)
+    organization_es: Instituto Fraunhofer (IFAM)
     location: Bremen, Germany
     dates: Nov 2016 - May 2018
     summary: Laboratory assistant in the department for **Adhesive Bonding and Plasma Technologies**.
+    summary_es: Asistente de laboratorio en el departamento de **tecnologías de adhesión y de plasma**.

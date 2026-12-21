@@ -2,6 +2,9 @@
 """Render _data/*.yml into an Awesome-CV LaTeX document and compile it.
 
   python3 tools/build_cv.py              # public CV -> assets/cv.pdf
+  python3 tools/build_cv.py --lang es            # Spanish -> build/cv_es.pdf
+  python3 tools/build_cv.py --lang es --simple   # two pages -> build/simple_cv_es.pdf
+  python3 tools/build_cv.py --simple -o ~/cv.pdf # write it wherever you like
   python3 tools/build_cv.py --private    # adds home address and phone number
   python3 tools/build_cv.py --no-pdf     # stop after writing cv/cv.tex
   python3 tools/build_cv.py --no-publications
@@ -9,6 +12,11 @@
 
 The PDF lands at assets/cv.pdf, which is what `links.cv` in _config.yml points at,
 so the website always serves the CV built from the same data it renders itself.
+Every other variant goes to build/ (gitignored) unless -o says otherwise.
+
+Translations are the `<field>_<lang>` entries next to each field in _data/*.yml,
+plus the headings in _data/i18n.yml. Untranslated fields print in English and are
+listed at the end. Thesis, talk and paper titles stay as they were published.
 
 That file is published, so by default it carries no home address or phone number;
 the header falls back to the institution. Pass --private to merge in
@@ -18,6 +26,7 @@ _data/private.yml (gitignored) and write cv-private.pdf instead, for application
 from __future__ import annotations
 
 import argparse
+import datetime
 import pathlib
 import re
 import shutil
@@ -31,7 +40,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CVDIR = ROOT / "cv"
 
 # Order matters: these become the \cvsection headings, in this sequence.
-TALK_SECTIONS = [("Conferences", "conferences"), ("Schools", "schools")]
+TALK_SECTIONS = ["conferences", "schools"]
 
 
 def _escape(text: str) -> str:
@@ -127,8 +136,65 @@ def load(name: str) -> object:
     return yaml.safe_load(path.read_text())
 
 
+# Fields that need a `<field>_<lang>` entry, per data file. The rest either stay
+# in the original language (titles) or go through the i18n `replace` table.
+TRANSLATED = {
+    "profile": {"position", "subtitle"},
+    "education": {"degree", "status"},
+    "experience": {"responsibilities", "title", "highlights", "summary"},
+    "skills": {"category", "detail", "name"},
+    "research": {"label", "paragraphs"},
+}
+PLACES_AND_DATES = {"location", "dates", "graduated"}
+
+
+def localize(node: object, lang: str, replace: list, wanted: set,
+             missing: list, where: str) -> object:
+    """Swap each `<field>` for its `<field>_<lang>`, recording what has none."""
+    if isinstance(node, list):
+        return [localize(n, lang, replace, wanted, missing, f"{where}[{i}]")
+                for i, n in enumerate(node)]
+    if not isinstance(node, dict):
+        return node
+    out = {}
+    for key, value in node.items():
+        translated = node.get(f"{key}_{lang}")
+        if translated is not None:
+            out[key] = translated
+            continue
+        if key in wanted and value:
+            missing.append(f"{where}.{key}")
+        if key in PLACES_AND_DATES and isinstance(value, str):
+            for old, new in replace:
+                value = value.replace(old, new)
+        out[key] = localize(value, lang, replace, wanted, missing, f"{where}.{key}")
+    return out
+
+
+def long_date(day: datetime.date, lang: str, replace: list) -> str:
+    """The footer date. English keeps LaTeX's own \\today."""
+    if lang == "en":
+        return r"\today"
+    months = dict(replace)
+    month = months.get(day.strftime("%B"), day.strftime("%B"))
+    if lang == "es":
+        return f"{day.day} de {month} de {day.year}"
+    return f"{day.day} {month} {day.year}"
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    i18n = load("i18n")
+    codes = [entry["code"] for entry in i18n["languages"]]
+
+    ap = argparse.ArgumentParser(
+        description="Build a CV PDF from _data/*.yml.")
+    ap.add_argument("--lang", choices=codes, default="en",
+                    help="language of the CV (default: en)")
+    ap.add_argument("--simple", action="store_true",
+                    help="short CV: leave out the Research Activities section, "
+                         "which is everything after page two")
+    ap.add_argument("-o", "--output", type=pathlib.Path, metavar="PDF",
+                    help="where to write the PDF")
     ap.add_argument("--no-pdf", action="store_true", help="write cv/cv.tex only")
     ap.add_argument("--private", action="store_true",
                     help="merge _data/private.yml (address, phone) and write "
@@ -139,6 +205,12 @@ def main() -> int:
                     help="build the stand-alone publication list "
                          "(assets/publications.pdf) instead of the CV")
     args = ap.parse_args()
+    if args.publist and (args.simple or args.lang != "en"):
+        ap.error("--publist cannot be combined with --lang or --simple")
+    if args.output:
+        args.output = args.output.expanduser().resolve()
+        if args.private and (ROOT / "assets") in args.output.parents:
+            ap.error("--private must not write into assets/, which is published")
 
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(CVDIR / "templates"),
@@ -151,14 +223,29 @@ def main() -> int:
     )
     env.filters.update(tex=tex, md=md, authors=authors, venue=venue, publink=publink)
 
-    talks = load("talks") or []
+    replace = i18n["replace"].get(args.lang, [])
+    missing: list[str] = []
+
+    def data(name: str) -> object:
+        raw = load(name)
+        if args.lang == "en":
+            return raw
+        return localize(raw, args.lang, replace, TRANSLATED.get(name, set()),
+                        missing, name)
+
+    label = {key: text.get(args.lang) or text["en"]
+             for key, text in i18n["strings"].items()}
+
+    talks = data("talks") or []
+    for t in talks:
+        t["kind"] = label.get(t["kind"], t["kind"])
     talk_sections = [
-        (heading, [t for t in talks if t.get("section") == key])
-        for heading, key in TALK_SECTIONS
+        (label[key], [t for t in talks if t.get("section") == key])
+        for key in TALK_SECTIONS
     ]
     talk_sections = [(h, g) for h, g in talk_sections if g]
 
-    profile = load("profile")
+    profile = data("profile")
     if args.private:
         private = load("private")
         if not private:
@@ -171,13 +258,19 @@ def main() -> int:
     if pubs is None and not args.no_publications:
         print("note: _data/publications.yml missing -- run tools/fetch_inspire.py first")
 
-    name = "publications" if args.publist else "cv"
-    rendered = env.get_template(f"{name}.tex.j2").render(
+    template = "publications" if args.publist else "cv"
+    name = ("simple_" if args.simple else "") + template
+    if args.lang != "en":
+        name += f"_{args.lang}"
+    rendered = env.get_template(f"{template}.tex.j2").render(
+        lang=args.lang,
+        label=label,
+        today=long_date(datetime.date.today(), args.lang, replace),
         profile=profile,
-        education=load("education"),
-        experience=load("experience"),
-        skills=load("skills"),
-        research=load("research"),
+        education=data("education"),
+        experience=data("experience"),
+        skills=data("skills"),
+        research=None if args.simple else data("research"),
         talk_sections=talk_sections,
         publications=pubs,
     )
@@ -185,6 +278,10 @@ def main() -> int:
     tex_path = CVDIR / f"{name}.tex"
     tex_path.write_text(rendered)
     print(f"wrote {tex_path.relative_to(ROOT)}")
+    if missing:
+        print(f"note: no {args.lang} translation, printed in English:")
+        for field in missing:
+            print(f"  {field}")
     if args.no_pdf:
         return 0
 
@@ -204,9 +301,17 @@ def main() -> int:
             return 1
 
     # The private build never lands in assets/ -- that directory is published.
-    dest = ROOT / (f"{name}-private.pdf" if args.private else f"assets/{name}.pdf")
+    if args.output:
+        dest = args.output
+    elif args.private:
+        dest = ROOT / f"{name}-private.pdf"
+    elif name == template:
+        dest = ROOT / "assets" / f"{name}.pdf"
+    else:
+        dest = ROOT / "build" / f"{name}.pdf"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(CVDIR / f"{name}.pdf", dest)
-    print(f"wrote {dest.relative_to(ROOT)}")
+    print(f"wrote {dest}")
     return 0
 
 

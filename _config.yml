@@ -120,5 +120,6 @@ exclude:
   - LICENSE
   - setup.sh
   - vendor
+  - build
   - .bundle
   - node_modules
