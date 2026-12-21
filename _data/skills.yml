@@ -1,8 +1,12 @@
 technical:
   - category: Programming
+    category_es: Programación
     detail: C++, Python, Geant4, LArSoft and LaTeX
+    detail_es: C++, Python, Geant4, LArSoft y LaTeX
   - category: Computing
+    category_es: Informática
     detail: Linux, Git and HTCondor
+    detail_es: Linux, Git y HTCondor
 
 languages:
   - name: Spanish
@@ -12,21 +16,25 @@ languages:
     level_es: Lengua materna
     level_ca: Llengua materna
     detail: "Speaking: native, Reading: native, Writing: native and Listening: native"
+    detail_es: "Expresión oral, lectura, escritura y comprensión oral: nativo"
   - name: English
     name_es: Inglés
     name_ca: Anglès
     level: Cambridge -- C2
     detail: "Speaking: proficient, Reading: proficient, Writing: proficient and Listening: proficient"
+    detail_es: "Expresión oral, lectura, escritura y comprensión oral: muy avanzado"
   - name: German
     name_es: Alemán
     name_ca: Alemany
     level: EOI Palma -- C1
     detail: "Speaking: advanced, Reading: advanced, Writing: advanced and Listening: advanced"
+    detail_es: "Expresión oral, lectura, escritura y comprensión oral: avanzado"
   - name: Catalan
     name_es: Catalán
     name_ca: Català
     level: C1
     detail: "Speaking: advanced, Reading: advanced, Writing: advanced and Listening: advanced"
+    detail_es: "Expresión oral, lectura, escritura y comprensión oral: avanzado"
   - name: Italian
     name_es: Italiano
     name_ca: Italià
@@ -34,3 +42,4 @@ languages:
     level_es: Universidad de Bremen -- A2
     level_ca: Universitat de Bremen -- A2
     detail: "Speaking: intermediate, Reading: intermediate, Writing: intermediate and Listening: intermediate"
+    detail_es: "Expresión oral, lectura, escritura y comprensión oral: intermedio"

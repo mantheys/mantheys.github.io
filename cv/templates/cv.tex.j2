@@ -41,26 +41,33 @@
 \googlescholar{<< profile.google_scholar.id >>}{<< profile.google_scholar.short >>}
 \extrainfo{\aiOrcid ~\href{https://orcid.org/<< profile.orcid >>}{<< profile.orcid >>}}
 
+<% if lang != 'en' %>
+% Only English hyphenation patterns are guaranteed to be installed, and they
+% break other languages in the wrong places, so do not hyphenate at all.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+<% endif %>
 \begin{document}
 
 \makecvheader
 \makecvfooter
-  {\today}
-  {<< profile.name.first >> << profile.name.last >>~~~·~~~Curriculum Vitae}
+  {<< today >>}
+  {<< profile.name.first >> << profile.name.last >>~~~·~~~<< label.cv_title >>}
   {\thepage}
 
 %-------------------------------------------------------------------------------
 %	ACADEMIC EDUCATION
 %-------------------------------------------------------------------------------
-\cvsection{Academic Education}
+\cvsection{<< label.cv_education >>}
 \begin{cventries}
 <% for e in education %>
   \cventry
     {<< e.degree|tex >>}
     {<< e.institution|tex >>}
     {<< e.location|tex >>}
-    {<< e.dates|tex >><% if e.get('graduated') %> (graduated << e.graduated|tex >>)<% endif %><% if e.get('status') %> (<< e.status|tex >>)<% endif %>}
-    {Thesis: << e.thesis|md >>}\vspace{0.18cm}
+    {<< e.dates|tex >><% if e.get('graduated') %> (<< label.graduated >> << e.graduated|tex >>)<% endif %><% if e.get('status') %> (<< e.status|tex >>)<% endif %>}
+    {<< label.thesis >>: << e.thesis|md >>}\vspace{0.18cm}
 <% endfor %>
 \end{cventries}
 \vspace{-0.1cm}
@@ -68,9 +75,9 @@
 %-------------------------------------------------------------------------------
 %	WORK EXPERIENCE
 %-------------------------------------------------------------------------------
-\cvsection{Work Experience}
+\cvsection{<< label.cv_experience >>}
 
-\cvsubsection{Responsibilities}
+\cvsubsection{<< label.cv_responsibilities >>}
 \begin{cventries}
   \vspace{-0.4cm}
   \cventry{}{}{}{}
@@ -81,7 +88,7 @@
   \end{itemize}}
 \end{cventries}\vspace{0.1cm}
 
-\cvsubsection{Positions}
+\cvsubsection{<< label.cv_positions >>}
 \begin{cventries}
 <% for p in experience.positions %>
   \cventry
@@ -110,9 +117,9 @@
 % Skills is short and reads badly split: if the whole section will not fit in
 % what is left of the page, start it on the next one.
 \needspace{15\baselineskip}
-\cvsection{Skills}
+\cvsection{<< label.cv_skills >>}
 
-\cvsubsection{Technical}
+\cvsubsection{<< label.cv_technical >>}
 \begin{cvskills}
 <% for s in skills.technical %>
   \cvskill
@@ -121,7 +128,7 @@
 <% endfor %>
 \end{cvskills}
 
-\cvsubsection{Language}
+\cvsubsection{<< label.cv_language >>}
 \begin{cvskills}
 <% for l in skills.languages %>
   \cvskill
@@ -149,14 +156,15 @@
 \vspace{-0.1cm}
 <% endfor %>
 
+<% if research %>
 \newpage
 %-------------------------------------------------------------------------------
 %	RESEARCH ACTIVITIES
 %-------------------------------------------------------------------------------
-\cvsection{Research Activities}
+\cvsection{<< label.cv_research >>}
 \begin{cventries}
 <% for r in research %>
-  \vspace{1.2cm}\cventry
+  \vspace{<< '1.2cm' if lang == 'en' else '.6cm' >>}\cventry
     {\small << r.label|tex >>}
     {\large << r.title|tex >>}
     {<< r.location|tex >>}
@@ -164,10 +172,11 @@
     {\vspace{.4cm}\begin{cvitems}
       \normalsize
 <% for para in r.paragraphs %>
-      \item{<< para|md >>}\vspace{.4cm}
+      \item{<< para|md >>}\vspace{<< '.4cm' if lang == 'en' else '.25cm' >>}
 <% endfor %>
     \end{cvitems}}
 <% endfor %>
 \end{cventries}
+<% endif %>
 
 \end{document}

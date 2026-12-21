@@ -61,7 +61,7 @@
       and oscillation analysis techniques, I aim to support DUNE's long-term goal of
       delivering transformative neutrino physics.
 
-  # Translations shown by the language selector on the website only.
+  # Translations: the website's language selector and `build_cv.py --lang`.
   paragraphs_es:
     - >-
       Mi investigación se centra en ampliar las capacidades físicas del

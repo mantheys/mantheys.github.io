@@ -44,6 +44,18 @@ python3 tools/build_cv.py          # -> assets/cv.pdf
 python3 tools/build_cv.py --no-pdf # render cv/cv.tex only, for debugging
 ```
 
+Other versions from the same data, written to `build/` (gitignored) unless you pass `-o`:
+
+```sh
+python3 tools/build_cv.py --lang es            # -> build/cv_es.pdf
+python3 tools/build_cv.py --lang es --simple   # -> build/simple_cv_es.pdf, no research section
+python3 tools/build_cv.py --lang es --simple -o ~/Documents/simple_cv_es.pdf
+python3 tools/build_cv.py --private            # adds _data/private.yml -> cv-private.pdf
+```
+
+`--lang` prints `<field>_es` instead of `<field>` wherever it exists, and lists the
+fields that have no translation. Headings are the `cv_*` strings in `_data/i18n.yml`.
+
 Requires `xelatex` with `fontspec`, `unicode-math`, `tcolorbox`, `sourcesanspro`,
 `fontawesome` and `academicons`.
 

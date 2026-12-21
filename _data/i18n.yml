@@ -6,7 +6,8 @@
 #
 # Translating data files: next to any field rendered through
 # _includes/tf.html, add `<field>_<code>` (e.g. `description_es`). Leave it
-# out and that language shows the default text. The CV build ignores these.
+# out and that language shows the default text. `tools/build_cv.py --lang es`
+# reads the same `_<code>` fields, and the cv_* strings below for its headings.
 languages:
   - code: en
     name: English
@@ -99,6 +100,17 @@ replace:
     - [Virtual, En línia]
 
 strings:
+  # CV PDF headings (tools/build_cv.py)
+  cv_education:        {en: Academic Education, es: Formación académica, ca: Formació acadèmica}
+  cv_experience:       {en: Work Experience, es: Experiencia laboral, ca: Experiència laboral}
+  cv_responsibilities: {en: Responsibilities, es: Responsabilidades, ca: Responsabilitats}
+  cv_positions:        {en: Positions, es: Puestos, ca: Llocs de treball}
+  cv_skills:           {en: Skills, es: Competencias, ca: Competències}
+  cv_technical:        {en: Technical, es: Técnicas, ca: Tècniques}
+  cv_language:         {en: Language, es: Idiomas, ca: Idiomes}
+  cv_research:         {en: Research Activities, es: Actividad investigadora, ca: Activitat de recerca}
+  cv_title:            {en: Curriculum Vitae, es: Currículum vítae, ca: Currículum vitae}
+
   # Navbar -- keys are nav_<page name> from nav_pages in _config.yml
   nav_home:         {en: Home, es: Inicio, ca: Inici}
   nav_about:        {en: About, es: Sobre mí, ca: Sobre mi}
